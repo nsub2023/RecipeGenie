@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Genie</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Recipe Genie 🧞‍♂️</h1>
+        <p>A multi-model AI to generate recipes from images.</p>
+        
+        <div id="inputView" class="view">
+            <div class="upload-area">
+                <input type="file" id="imageUpload" accept="image/*">
+                <button onclick="submitImage()">Analyze Photo</button>
+            </div>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing image and generating recipe...</p>
+            </div>
+
+            <div id="results" class="hidden">
+                <h2>AI Analysis Results</h2>
+                
+                <div id="imageContainer" class="image-container">
+                    <img id="uploadedImage" src="" alt="Uploaded Image" class="hidden">
+                </div>
+                
+                <p><strong>Overview of the Dish: </strong> <span id="captionOutput"></span></p>
+                <p><strong>Is this edible?</strong> <span id="isFood"></span></p>
+
+                <div id="nonFoodWarning" class="hidden warning">
+                    <h3>Non-Food Item Detected 🛑</h3>
+                    <p>The AI identified this as a non-food item. The reason is: <span id="nonFoodReason"></span></p>
+                </div>
+                
+                <div id="recipeCard" class="hidden">
+                    <h3>Recipe:</h3>
+                    <pre id="recipeOutput"></pre> 
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

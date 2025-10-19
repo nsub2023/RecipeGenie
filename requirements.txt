@@ -1,0 +1,6 @@
+python-dotenv
+mistralai
+requests
+Pillow
+transformers
+flask
